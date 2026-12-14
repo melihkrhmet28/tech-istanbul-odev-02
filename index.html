@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulut Teknolojileri – Ödev 02 | Melih Karaahmet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <div class="brand">
+        <span class="brand-badge">BULUT EĞİTİMİ</span>
+        <span class="brand-title">Ödev 02 • Melih Karaahmet</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#vpc" class="nav-link active">AWS VPC &amp; On-Premise</a></li>
+        <li><a href="#dns" class="nav-link">Route 53 &amp; DNS</a></li>
+        <li><a href="#hosting" class="nav-link">Ücretsiz Barındırma</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero container">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>HTTPS Aktif • GitHub Pages Üzerinden Yayında</span>
+      </div>
+      <h1>AWS VPC, Route 53 ve Statik Web Sitesi Yayınlama</h1>
+      <p class="hero-subtitle">
+        Tech Istanbul Bulut Teknolojileri Eğitimi (Ödev 02) kapsamında geliştirilen bu proje;
+        bulut ağ mimarisini, DNS çözümleme sürecini ve sunucusuz ücretsiz HTTPS web barındırma
+        yaklaşımını özetleyen etkileşimli bir statik web uygulamasıdır.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">Hazırlayan</span>
+          <span class="meta-value">Melih Karaahmet</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Teknolojiler</span>
+          <span class="meta-value">HTML5 • CSS3 • Vanilla JS</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Protokol &amp; Platform</span>
+          <span class="meta-value">HTTPS (TLS) • GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Bölüm 1: AWS VPC vs On-Premise -->
+    <section id="vpc" class="section-block">
+      <div class="section-head">
+        <span class="section-tag">Bölüm 01</span>
+        <h2>AWS VPC ve On-Premise Ağ Mimarisi</h2>
+        <p>
+          Kurum içi (On-Premise) veri merkezlerinde fiziksel donanımlarla kurulan ağ yapısı,
+          AWS VPC içerisinde tamamen yazılım tanımlı (Software-Defined) bileşenlerle yönetilir.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>IP Adresleme (CIDR)</h3>
+          <p>
+            On-Premise ağlarda IP blokları manuel planlanır ve yerel DHCP sunucularıyla dağıtılır.
+            AWS VPC'de ise VPC oluşturulurken belirlenen CIDR bloğundan IP adresleri otomatik atanır.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Ağ Segmentleri (Subnet)</h3>
+          <p>
+            Kurum içinde fiziksel switch'ler ve VLAN'larla ayrılan ağ katmanları, AWS VPC'de
+            <strong>Public Subnet</strong> ve <strong>Private Subnet</strong> olarak saniyeler içinde bölünür.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Yönlendirme (Routing)</h3>
+          <p>
+            Fiziksel router cihazları ve OSPF/BGP yerine AWS VPC'de alt ağlara bağlanan
+            <strong>Route Table (Yönlendirme Tablosu)</strong> kuralları trafiği yönlendirir.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>İnternet Erişimi</h3>
+          <p>
+            On-Premise ortamda ISS (ISP) hattı ve fiziksel modem/router gerekirken, AWS VPC'de
+            <strong>Internet Gateway (IGW)</strong> ve <strong>NAT Gateway</strong> kullanılır.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">05</div>
+          <h3>Erişim Kontrolü</h3>
+          <p>
+            Fiziksel Firewall cihazlarının yerini AWS VPC'de alt ağ seviyesinde
+            <strong>Network ACL (NACL)</strong> ve örnek seviyesinde <strong>Security Group</strong> alır.
+          </p>
+        </article>
+
+        <article class="card card-accent">
+          <div class="card-icon">06</div>
+          <h3>Paylaşımlı Sorumluluk</h3>
+          <p>
+            AWS fiziksel altyapı ve veri merkezi güvenliğini sağlarken, VPC içindeki ağ kuralları
+            ve erişim izinlerinin doğru yapılandırılması kullanıcının sorumluluğundadır.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bölüm 2: İnteraktif Route 53 & DNS Simülatörü -->
+    <section id="dns" class="section-block">
+      <div class="section-head">
+        <span class="section-tag">Bölüm 02</span>
+        <h2>AWS Route 53 ve Adım Adım DNS Çözümleme Akışı</h2>
+        <p>
+          Tarayıcınıza bir web adresi yazdığınızda DNS'in arka planda alan adını IP adresine
+          nasıl dönüştürdüğünü aşağıdaki adımları inceleyerek takip edebilirsiniz.
+        </p>
+      </div>
+
+      <div class="dns-panel">
+        <div class="dns-controls">
+          <div class="dns-url-bar">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <code>https://melihkrhmet28.github.io/tech-istanbul-odev-02/</code>
+          </div>
+          <div class="dns-buttons">
+            <button type="button" id="prevStepBtn" class="btn btn-secondary">Önceki Adım</button>
+            <button type="button" id="nextStepBtn" class="btn btn-primary">Sonraki Adım</button>
+            <button type="button" id="autoPlayBtn" class="btn btn-outline">Otomatik Oynat</button>
+          </div>
+        </div>
+
+        <ol class="dns-steps" id="dnsSteps">
+          <li class="dns-step active" data-step="0">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>Tarayıcı &amp; İşletim Sistemi Önbelleği</strong>
+              <p>Tarayıcı ve işletim sistemi, alan adının IP adresini yakın zamanda kaydedip kaydetmediğini önbellekte (cache) kontrol eder.</p>
+            </div>
+          </li>
+          <li class="dns-step" data-step="1">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>Recursive DNS Resolver</strong>
+              <p>Önbellekte kayıt bulunamazsa istek, internet servis sağlayıcının veya genel bir çözümleyicinin (örn. 1.1.1.1 / 8.8.8.8) resolver sunucusuna gider.</p>
+            </div>
+          </li>
+          <li class="dns-step" data-step="2">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>Root (Kök) ve TLD Sunucuları</strong>
+              <p>Resolver önce Root sunucudan <code>.io</code> veya <code>.com</code> gibi TLD (Üst Düzey Alan Adı) sunucusunun adresini öğrenir, ardından TLD sunucuya sorar.</p>
+            </div>
+          </li>
+          <li class="dns-step" data-step="3">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <strong>Yetkili DNS Sunucusu (AWS Route 53)</strong>
+              <p>TLD sunucusu, isteği alan adının kayıtlarını tutan yetkili DNS sunucusuna (örneğin AWS Route 53 Hosted Zone) yönlendirir.</p>
+            </div>
+          </li>
+          <li class="dns-step" data-step="4">
+            <span class="step-num">5</span>
+            <div class="step-body">
+              <strong>IP Adresinin Dönülmesi (A / AAAA / Alias Kaydı)</strong>
+              <p>Yetkili DNS sunucusu, alan adına karşılık gelen sunucu IP adresini resolver üzerinden tarayıcıya geri gönderir.</p>
+            </div>
+          </li>
+          <li class="dns-step" data-step="5">
+            <span class="step-num">6</span>
+            <div class="step-body">
+              <strong>HTTPS (TLS) Bağlantısı ve Sayfanın Açılması</strong>
+              <p>Tarayıcı aldığı IP adresine 443 numaralı porttan şifreli TLS el sıkışması (handshake) ile bağlanır ve web sayfasını güvenli şekilde görüntüler.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="dns-status-box" id="dnsStatusBox">
+          <strong>Aktif Aşama (1/6):</strong> Tarayıcı ve işletim sistemi önbelleği kontrol ediliyor...
+        </div>
+      </div>
+    </section>
+
+    <!-- Bölüm 3: Ücretsiz Barındırma Karşılaştırması -->
+    <section id="hosting" class="section-block">
+      <div class="section-head">
+        <span class="section-tag">Bölüm 03</span>
+        <h2>Ücretsiz ve Güvenli Barındırma Seçenekleri</h2>
+        <p>
+          Kendi sunucumuz veya yerel barındırma imkânımız olmadığında statik web projelerini
+          sıfır maliyetle ve otomatik HTTPS sertifikasıyla yayınlamak için modern bulut platformları tercih edilir.
+        </p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Ücretsiz Kullanım Sınırları</th>
+              <th>HTTPS Desteği</th>
+              <th>Güvenlik &amp; Öne Çıkan Avantaj</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-selected">
+              <td><strong>GitHub Pages (Seçilen)</strong></td>
+              <td>1 GB depo boyutu önerisi, aylık 100 GB bant genişliği, saatte 10 derleme</td>
+              <td>Otomatik ücretsiz Let's Encrypt TLS &amp; HTTPS Zorunluluğu</td>
+              <td>Git sürüm kontrolü ile doğrudan entegre, DDoS koruması ve sunucusuz güvenli statik teslimat</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudflare Pages</strong></td>
+              <td>Sınırsız bant genişliği, aylık 500 ücretsiz derleme, 25 MB dosya sınırı</td>
+              <td>Otomatik Universal SSL ve uçtan uca TLS şifreleme</td>
+              <td>Global CDN üzerinde yerleşik WAF ve güçlü DDoS koruması</td>
+            </tr>
+            <tr>
+              <td><strong>Netlify</strong></td>
+              <td>Aylık 100 GB bant genişliği ve aylık 300 derleme dakikası</td>
+              <td>Tek tıkla otomatik Let's Encrypt SSL/TLS sertifikası</td>
+              <td>Güvenlik başlıkları yönetimi, önizleme (Preview) linkleri ve CI/CD kolaylığı</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Melih Karaahmet</strong> • Tech Istanbul Bulut Teknolojileri Eğitimi – Ödev 02</p>
+      <p class="footer-note">Statik Web Projesi • GitHub Pages Üzerinde HTTPS ile Sunulmaktadır</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
